@@ -136,7 +136,14 @@ namespace SecretsManager
 
                                             Console.WriteLine($"Impersonating account {domain}\\{user}...");
 
-                                            ImpersonationHelper.RunAs(domain, user, impPwd, action);
+                                            try
+                                            {
+                                                ImpersonationHelper.RunAs(domain, user, impPwd, action);
+                                            }
+                                            catch (Exception exc)
+                                            {
+                                                Console.WriteLine($"Error impersonating account {domain}\\{user}: {exc.Message}");
+                                            }
                                         }
                                         break;
                                     default:
